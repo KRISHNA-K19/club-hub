@@ -1,0 +1,11 @@
+{
+  "name": "@repo/config",
+  "version": "0.1.0",
+  "main": "./src/index.ts",
+  "type": "module",
+  "license": "MIT",
+  "dependencies": {
+    "zod": "^3.23.0",
+    "t3-env": "^0.1.0"
+  }
+}

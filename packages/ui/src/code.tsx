@@ -1,11 +1,11 @@
-import { type JSX } from "react";
+import { type ReactNode } from "react";
 
-export function Code({
-  children,
-  className,
-}: {
-  children: React.ReactNode;
+interface CodeProps {
+  children: ReactNode;
   className?: string;
-}): JSX.Element {
-  return <code className={className}>{children}</code>;
 }
+
+export default function Code({ children, className }: CodeProps) {
+  return <code className={`rounded bg-slate-100 px-1 py-0.5 text-sm ${className ?? ""}`}>{children}</code>;
+}
+

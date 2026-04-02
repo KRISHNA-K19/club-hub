@@ -1,27 +1,19 @@
-import { type JSX } from "react";
+import { type ReactNode } from "react";
 
-export function Card({
-  className,
-  title,
-  children,
-  href,
-}: {
-  className?: string;
+interface CardProps {
   title: string;
-  children: React.ReactNode;
-  href: string;
-}): JSX.Element {
+  description?: string;
+  children?: ReactNode;
+  className?: string;
+}
+
+export default function Card({ title, description, children, className }: CardProps) {
   return (
-    <a
-      className={className}
-      href={`${href}?utm_source=create-turbo&utm_medium=basic&utm_campaign=create-turbo"`}
-      rel="noopener noreferrer"
-      target="_blank"
-    >
-      <h2>
-        {title} <span>-&gt;</span>
-      </h2>
-      <p>{children}</p>
-    </a>
+    <div className={`p-5 rounded-lg shadow-sm border bg-white dark:bg-slate-900 ${className ?? ""}`}>
+      <h3 className="text-lg font-semibold">{title}</h3>
+      {description ? <p className="text-sm text-slate-500 dark:text-slate-400">{description}</p> : null}
+      {children}
+    </div>
   );
 }
+

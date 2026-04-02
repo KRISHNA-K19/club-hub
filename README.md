@@ -1,38 +1,47 @@
-# Turborepo starter
+# ClubHub - Event Club Management System
 
-This Turborepo starter is maintained by the Turborepo core team.
+Monorepo built with Turborepo + pnpm + Next.js App Router + Supabase + TanStack Query + Zustand + ShadCN + Tailwind.
 
-## Using this example
+## Included apps
 
-Run the following command:
+- `apps/web` - member-facing public site (landing, about, manifesto, gallery, contact, events, RSVP)
+- `apps/admin` - admin dashboard (event CRUD, analytics)
 
-```sh
-npx create-turbo@latest
-```
+## Shared packages
 
-## What's inside?
+- `packages/ui` - shared components (`Button`, `Card`, `Code`)
+- `packages/db` - Supabase client + queries/mutations
+- `packages/config` - env validation schema
+- `packages/types` - shared types for domain models
+- `packages/utils` - helpers + Zustand stores
 
-This Turborepo includes the following packages/apps:
+## Getting started
 
-### Apps and Packages
+1. `pnpm install`
+2. Add `.env.local` to both `apps/web` and `apps/admin`:
+   - `NEXT_PUBLIC_SUPABASE_URL`
+   - `NEXT_PUBLIC_SUPABASE_ANON_KEY`
+   - `SUPABASE_SERVICE_ROLE_KEY` (server only)
+   - `NEXT_PUBLIC_DUMMY_USER_ID` (dev stub)
+3. Run:
+   - `pnpm turbo dev`
 
-- `docs`: a [Next.js](https://nextjs.org/) app
-- `web`: another [Next.js](https://nextjs.org/) app
-- `@repo/ui`: a stub React component library shared by both `web` and `docs` applications
-- `@repo/eslint-config`: `eslint` configurations (includes `eslint-config-next` and `eslint-config-prettier`)
-- `@repo/typescript-config`: `tsconfig.json`s used throughout the monorepo
+## Database schema and RLS
 
-Each package/app is 100% [TypeScript](https://www.typescriptlang.org/).
+See `db-schema.sql` for schema and policies for `profiles`, `events`, `rsvps`, `gallery`, `contacts`, and RLS.
 
-### Utilities
+## Deploy
 
-This Turborepo has some additional tools already setup for you:
+- Configure separate Vercel projects for `apps/web` and `apps/admin`.
+- Set env vars in each project.
+- `git push` triggers GitHub Actions CI (`.github/workflows/ci.yml`).
 
-- [TypeScript](https://www.typescriptlang.org/) for static type checking
-- [ESLint](https://eslint.org/) for code linting
-- [Prettier](https://prettier.io) for code formatting
+## Notes
 
-### Build
+- Realtime RSVP uses Supabase subscription in `apps/web/components/EventRealtime.tsx`.
+- Admin route protection skeleton in `apps/admin/middleware.ts`.
+- Capacity + waitlist + auth guard + email reminder are designed in plan and can be extended.
+
 
 To build all apps and packages, run the following command:
 

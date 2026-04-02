@@ -1,0 +1,10 @@
+{
+  "name": "@repo/db",
+  "version": "0.1.0",
+  "main": "./src/index.ts",
+  "type": "module",
+  "license": "MIT",
+  "dependencies": {
+    "@supabase/supabase-js": "^2.30.0"
+  }
+}
